@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PLC Dashboard</title>
+    <style>
+        #data {
+            font-family: Arial, sans-serif;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>PLC Live Data Dashboard</h1>
+    <div id="data">Connecting...</div>
+
+    <script>
+        const ws = new WebSocket("ws://localhost:8765");
+
+        ws.onopen = () => {
+            console.log("Connected to WebSocket server");
+        };
+
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            const dataDiv = document.getElementById("data");
+            if (data.status) {
+                dataDiv.textContent = data.status;
+            } else {
+                let output = "";
+                for (const [key, value] of Object.entries(data)) {
+                    output += `${key}: ${value}\n`;
+                }
+                dataDiv.textContent = output;
+            }
+        };
+
+        ws.onerror = (error) => {
+            console.error("WebSocket error:", error);
+            document.getElementById("data").textContent = "Error connecting to server";
+        };
+
+        ws.onclose = () => {
+            console.log("WebSocket connection closed");
+            document.getElementById("data").textContent = "Disconnected";
+        };
+    </script>
+</body>
+</html>

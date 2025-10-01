@@ -1,0 +1,12 @@
+{% load static %}  <!-- Add this line to load the static template tag library -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live PLC Data</title>
+    <script src="{% static 'dataextraction/live_data.js' %}"></script>  <!-- Use the static tag here -->
+</head>
+<body>
+    <h1>Live PLC Data</h1>
+    <div id="live-data">Waiting for data...</div>
+</body>
+</html>
